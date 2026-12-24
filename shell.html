@@ -2,14 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Fallen Mortal</title>
 <link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" rel="stylesheet">
-<style>html,body{margin:0;height:100%;background:#000}body{display:flex;align-items:center;justify-content:center}canvas{width:min(100vw,177.78vh);aspect-ratio:16/9;touch-action:none}</style>
+<style>
+html,body{margin:0;height:100%;background:#000}
+body{display:flex;align-items:center;justify-content:center}
+canvas{width:min(100vw,177.78vh);aspect-ratio:16/9;touch-action:none}
+#rotate{display:none;position:fixed;inset:0;z-index:10;background:#000;color:#f4f1ff;font:28px 'Yuji Syuku',serif;text-align:center;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
+@media (orientation:portrait) and (pointer:coarse){#rotate{display:flex}}
+#rotate svg{width:220px;height:220px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#phone{transform-origin:100px 100px;animation:turn 2.4s ease-in-out infinite}
+#arrows{stroke:#c3161c;animation:blink 2.4s ease-in-out infinite}
+#rotate small{font-size:18px;opacity:.7}
+@keyframes turn{0%,20%{transform:rotate(0)}60%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@keyframes blink{0%,100%{opacity:.35}45%{opacity:1}}
+</style>
 </head>
 <body>
 <canvas id="canvas" width="1280" height="720"></canvas>
-<script>var Module = { canvas: document.getElementById("canvas") };</script>
+<div id="rotate">
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<g id="phone"><rect x="68" y="42" width="64" height="116" rx="11"/><path d="M90 54h20M94 146h12"/></g>
+<g id="arrows"><path d="M140 22Q182 46 182 90M170 78l12 14 10-16"/><path d="M60 178Q18 154 18 110M30 122l-12-14-10 16"/></g>
+</svg>
+<div>Rotate your phone to landscape</div>
+<small>Tap for full screen</small>
+</div>
+<script>
+async function goFull() {
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    await screen.orientation.lock("landscape");
+  } catch (e) {}
+}
+document.addEventListener("click", goFull);
+var Module = { canvas: document.getElementById("canvas") };
+</script>
 {{{ SCRIPT }}}
 </body>
 </html>
