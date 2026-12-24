@@ -1,0 +1,15 @@
+1 dinner
+49 quake
+57 scream
+80 roar
+112 crash
+160 rip
+200 cry
+232 orb
+256 power
+300 breath
+340 slash
+364 slash
+388 slash
+412 boom
+450 brush
